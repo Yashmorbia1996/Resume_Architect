@@ -1,0 +1,27 @@
+% ─────────────────────────────────────────────────────────────────────────────
+% latex_additions.tex
+%
+% ADD THESE LINES TO YOUR baseline.tex PREAMBLE
+% (paste them just before \begin{document})
+%
+% These packages enable yellow-highlight change tracking in the tailored
+% preview.  They have ZERO effect on the final built PDF because
+% strip_highlights() removes all \hl{} calls before the final compile.
+% ─────────────────────────────────────────────────────────────────────────────
+
+% ── Highlight support ────────────────────────────────────────────────────────
+\usepackage{soul}           % \hl{text} → yellow highlight
+\usepackage{xcolor}         % named colours (required by soul in some configs)
+
+% ── soul colour customisation (optional — tweak to taste) ───────────────────
+% Uncomment and edit to change the highlight colour:
+% \sethlcolor{yellow}         % default — bright yellow
+% \sethlcolor{lime}           % softer lime green
+% \sethlcolor{cyan}           % cool cyan
+
+% ─────────────────────────────────────────────────────────────────────────────
+% IMPORTANT: soul can conflict with some font packages (e.g. fontenc + T1).
+% If you see compilation errors after adding soul, try:
+%   \usepackage[normalem]{ulem}
+% and change \hl{} to \uline{} in utils/differ.py (update the wrapper string).
+% ─────────────────────────────────────────────────────────────────────────────

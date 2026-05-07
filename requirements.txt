@@ -1,0 +1,21 @@
+# ResumeArchitect — Python dependencies
+# Install with:  pip install -r requirements.txt
+
+# ── Streamlit UI ──────────────────────────────────────────────────────────────
+streamlit>=1.35.0
+
+# ── LLM providers ────────────────────────────────────────────────────────────
+openai>=1.30.0
+anthropic>=0.40.0
+
+# ── Environment variable loading ──────────────────────────────────────────────
+python-dotenv>=1.0.0
+
+# ── PDF rendering (fallback / page-count cross-check) ─────────────────────────
+# pymupdf is used ONLY if you want a Python-side page-count fallback.
+# Comment out if you prefer to rely solely on the pdflatex log.
+pymupdf>=1.24.0
+
+# ── Optional: richer diff display ─────────────────────────────────────────────
+# Uncomment if you want to add a rich text-diff panel in the UI.
+# rich>=13.7.0

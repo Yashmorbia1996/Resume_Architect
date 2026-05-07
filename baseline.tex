@@ -1,0 +1,171 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez (base template)
+% Adapted to match Hrishikesh Nale format
+%------------------------
+\documentclass[letterpaper,11pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{xcolor}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+% Adjust margins (exactly as your resume)
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Global hyperlink color setup
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue
+}
+
+% Sections formatting (exactly as your resume)
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+% Ensure that generated pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+%-------------------------
+% Custom commands (exactly as your resume)
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+\newcommand{\classesList}[4]{
+  \item\small{
+    {#1 #2 #3 #4 \vspace{-2pt}}
+  }
+}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+%----------HEADING----------
+\begin{center}
+    {\Huge \scshape Yash Morbia} \\ \vspace{1pt}
+    Greater Boston $|$
+    \href{tel:4804340034}{\ul{(480) 434-0034}} $|$
+    \href{mailto:Yash10morbia@gmail.com}{\ul{Yash10morbia@gmail.com}} $|$
+    \href{https://www.linkedin.com/in/yashmorbia/}{{\faLinkedin}\ \ul{LinkedIn}} $|$
+    \href{https://yashmorbia.com/}{\ul{Portfolio}}
+    \vspace{-8pt}
+\end{center}
+%-----------PROFESSIONAL SUMMARY-----------
+\section{Professional Summary}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+    Senior Mechanical/Manufacturing Engineer and technical operations lead with 4+ years owning NPI execution for FDA-cleared electromechanical consumer devices from prototype builds through production ramp. Tripled production throughput (500 → 1500 units/week) and reduced field failure rates by 7x, supporting revenue scaling from \$4M to \$15M. Experienced in tolerance-driven design, DFX (DFM/DFA), fixture/equipment development, and requirements-based verification (EVT/DVT/PVT) in fast-paced, cross-functional environments.
+    }
+\end{itemize}
+\vspace{-14pt}
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Mechanical Product Development:} Concept-to-production ownership; cross-functional execution with Industrial Design, Electrical, Product, and Manufacturing; durability, cost, and manufacturability-driven iteration. \\
+     \textbf{CAD \& Drawings:} SolidWorks (CSWP), assemblies/surfacing, 2D drawings, GD\&T, tolerance stack-up analysis. \\
+     \textbf{Materials \& Manufacturing:} Plastics/elastomers/textiles; rapid prototyping; DFX (DFM/DFA); process development. \\
+     \textbf{Validation \& Verification:} Planned and executed requirements-based verification and fit/function validation across builds (EVT/DVT/PVT); documented results, drove RCA/CAPA-style corrective actions, and verified effectiveness before release.\\
+    \textbf{Quality Systems:} ISO 13485/ISO 9001, design controls, DHF/DMR support, CAPA/change control, audit support (MDSAP \& internal audits)
+    }}
+\end{itemize}
+\vspace{-16pt}
+
+%-----------LEADERSHIP \& OPERATIONS-----------
+\section{Leadership \& Operations}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{\textbf{Strategic Operations:} Served as a core member of the management team, translating high-level sales forecasts into actionable production models and labor requirements to ensure zero-gap scaling. \\
+     \textbf{Back-End Infrastructure:} Built and managed global supply chain operations, including vendor scorecards, automated inventory tracking, and warehouse management systems to maintain real-time stock visibility. \\
+     \textbf{Team \& Process Ownership:} Led and mentored a team of 10 production technicians for 4+ years; established the Standard Operating Procedures (SOPs) and capacity models required to maintain a 3x increase in output. \\
+     \textbf{Cross-Functional Systems:} Led synergy across Engineering, Quality, and Supply Chain to ensure design changes (CNs) were seamlessly integrated into production without disrupting back-end logistics.
+    }}
+\end{itemize}
+\vspace{-16pt}
+%-----------EXPERIENCE-----------
+\section{Professional Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Senior Mechanical Engineer -- Product Development \& Manufacturing}{Feb 2022 -- Present}
+      {NIRA Innovations Inc.}{Derry, NH}
+      \resumeItemListStart
+        \resumeItem{Led end-to-end NPI for an FDA-cleared handheld laser device—from prototype builds through production ramp—owning manufacturability, build readiness, and thermal/optical/mechanical design verification.}
+        \resumeItem{Designed and validated 20+ custom production and test fixtures to control critical tolerances, reduce operator variability, and enable a 3× increase in weekly production throughput while maintaining ISO 13485 compliance.}
+        \resumeItem{Scaled revenue from \$4M to \$15M by tripling weekly output (500 $\rightarrow$ 1500 units) through time-study driven workflow optimization and capacity planning.}
+        \resumeItem{Improved yield (85\%→95\%) and reduced returns (23\%→3\%) by leading structured problem solving (8D/DMAIC-style RCA), CAPA closure, and process/fixture improvements supported by data and verification testing.}
+        \resumeItem{Drove DFX feedback and design readiness for next-gen Class IV systems, aligning design, test, and manufacturing needs (optical design/beam profiling tools) to de-risk build execution and scale-up.}
+        \resumeItem{Owned manufacturing and quality documentation (work instructions/SOPs, drawings, DHF/DMR elements, deviations, CAPAs, change orders) and supported 6 internal audits plus 2 MDSAP audit.}
+        \resumeItem {Built a data-driven screening method (ROC analysis) to predict thermal test risk and cut thermal testing volume by ~50\% while maintaining detection sensitivity for high-risk units}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Mechanical Engineering Co-op}{Jan 2021 -- Jul 2021}
+      {Flex Ltd.}{Boston, MA}
+      \resumeItemListStart
+        \resumeItem{Led connector NPI development by defining requirements, delivering DFM/DFA feedback, and building SolidWorks prototypes for conductive yarn integration into textiles.}
+        \resumeItem{Defined development maturity (TRL/MRL) and created verification-style test plans (ASTM-aligned) to validate mechanical/electrical performance and reduce design risk.}
+        \resumeItem{Ran a cross-functional design review with 23 stakeholders, presenting multiple concepts, driving decisions, and incorporating feedback into the next build iteration.}
+        \resumeItem{Designed ergonomic, protective packaging to support global shipment of electromechanical devices.}
+        \resumeItem{Supported electrical integration and final builds through hands-on soldering, assembly, and debug/troubleshooting, collaborating with cross-functional teams.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\vspace{-14pt}
+%-----------EDUCATION-----------
+\section{Education}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+  \textbf{Northeastern University} --- M.S. Mechanical Engineering, Boston, MA \hfill \textbf{Dec 2021} \\
+  \textbf{K.J. Somaiya College of Engineering} --- B.Tech. Mechanical Engineering, Mumbai, India \hfill \textbf{Aug 2018}
+  }}
+\end{itemize}
+\vspace{-14pt}
+
+\end{document}

@@ -1,0 +1,20 @@
+# Environment / secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# Output PDFs (generated, not source)
+output/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/
