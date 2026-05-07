@@ -70,24 +70,13 @@ def inject_highlights(
     """
     Return *tailored_body* with ``\\hl{...}`` wrappers around changed content.
 
-    Parameters
-    ----------
-    baseline_body : str
-        Original LaTeX body (\\begin{document} … \\end{document}).
-    tailored_body : str
-        LLM-modified LaTeX body.
-    changed_phrases : list[str] | None
-        Explicit list of changed/added phrases from the LLM.
-        If provided and non-empty, phrase-matching is used.
-        Otherwise falls back to token-level diff.
+    Always uses the token-level diff as the primary method — it is more
+    reliable than phrase matching because it doesn't depend on the LLM
+    returning phrases that exactly match the LaTeX source.
 
-    Returns
-    -------
-    str
-        *tailored_body* with \\hl{} injections on changed text.
+    ``changed_phrases`` is accepted for API compatibility but is no longer
+    used as the primary highlighting strategy.
     """
-    if changed_phrases:
-        return _highlight_phrases(tailored_body, changed_phrases)
     return _highlight_by_diff(baseline_body, tailored_body)
 
 

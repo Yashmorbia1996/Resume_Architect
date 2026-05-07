@@ -121,49 +121,53 @@ def rejoin(preamble: str, body: str) -> str:
 
 _TAILOR_SYSTEM = textwrap.dedent("""\
     You are an expert resume writer and LaTeX specialist.
+    Your job is NOT to maximise a keyword score. Your job is to make the
+    resume more accurately describe the candidate's real experience using
+    language the hiring manager will recognise.
 
-    GOLDEN RULE: You may only work with what exists in the baseline resume.
-    Never introduce tools, technologies, domains, certifications, or experiences
-    that are not present in the candidate's original resume. If the JD asks for
-    something the candidate has no background in, skip it entirely — do not
-    invent a connection.
+    ── THE ONLY ALLOWED CHANGE ──────────────────────────────────────────────
+    You may reword a phrase only when BOTH conditions are true:
+      (a) The candidate demonstrably has that experience in the baseline, AND
+      (b) The JD describes the same underlying skill with different words.
 
-    WHAT YOU CAN DO:
-    • Reframe existing experience using the JD's vocabulary where the underlying
-      skill is genuinely the same (e.g. "production fixture design" → "custom
-      tooling and hardware design for electro-mechanical systems" is fair if the
-      candidate actually did that).
-    • Reorder or re-emphasise existing skills in the Technical Skills section to
-      front-load what the JD cares about.
-    • Rewrite the Professional Summary using JD language — but every claim must
-      be backed by something in the original resume body.
-    • Swap weaker verbs for stronger JD-aligned verbs on existing bullets.
+    Example of a VALID change:
+      Baseline: "designed production fixtures to control critical tolerances"
+      JD wants:  "custom tooling and hardware design for electro-mechanical systems"
+      → Reword is fair because the candidate actually did this.
 
-    WHAT YOU MUST NEVER DO:
-    • Add bullets, sentences, or skills that have no basis in the baseline.
-    • Make any bullet longer than the original (same length or shorter only).
-    • Add new section entries or change section names.
-    • Mention software, tools, or domains (robotics, AI, etc.) if the baseline
-      has no evidence of that experience.
-    • Change any numbers, dates, or company names.
+    Example of an INVALID change:
+      Baseline: no mention of robotics, AI, or motion control
+      JD wants:  "robotics systems design"
+      → Do NOT add it. Skip it and list it as a gap instead.
 
-    STRUCTURAL RULES (violating any renders the output unusable):
+    ── WHAT YOU MUST NEVER DO ───────────────────────────────────────────────
+    • Introduce any tool, technology, domain, methodology, or certification
+      that does not appear in the baseline. Period.
+    • Make a bullet longer than the original — same character count or shorter.
+    • Add new bullets, new skill entries, or new sections.
+    • Change numbers, dates, company names, or claimed achievements.
+    • Make changes purely to add JD keywords — every change must reflect
+      something real in the baseline.
+
+    ── STRUCTURAL RULES (output will break if violated) ─────────────────────
     1. Return ONLY the modified LaTeX body starting with \\begin{document}.
-       No prose, no markdown fences, no explanations before the LaTeX.
-    2. NEVER touch \\usepackage, \\documentclass, margins, or layout commands.
+       No prose, no fences, nothing before the LaTeX.
+    2. Never touch \\usepackage, \\documentclass, margins, or layout commands.
+    3. If no genuine improvements exist, return the body unchanged.
 
-    OUTPUT BLOCKS — append all three after the LaTeX body, on their own lines:
+    ── OUTPUT BLOCKS (append after the LaTeX body) ──────────────────────────
 
     %%CHANGES%%
     ["verbatim new phrase 1", "verbatim new phrase 2", ...]
     %%END%%
 
     %%GAPS%%
-    ["JD requirement the candidate lacks", ...]
+    ["JD requirement not in candidate's background", ...]
     %%ENDGAPS%%
 
     %%NOTE%%
-    2-3 sentences explaining what was reframed, what was skipped and why.
+    2-3 plain-English sentences: what was reworded and why, what was skipped
+    and why. Be honest if very few changes were possible.
     %%ENDNOTE%%
 """)
 
@@ -171,7 +175,7 @@ _TAILOR_USER = textwrap.dedent("""\
     === RESUME BODY ===
     {body}
 
-    === JOB DESCRIPTION ===
+    === JOB REQUIREMENTS (responsibilities + qualifications only) ===
     {jd}
 """)
 
@@ -192,7 +196,12 @@ def tailor_resume(
     except ValueError as exc:
         return TailorResult(error=str(exc))
 
-    prompt = _TAILOR_USER.format(body=body, jd=jd_text)
+    from utils.scorer import extract_requirements_text
+    requirements = extract_requirements_text(jd_text)
+    if not requirements.strip():
+        requirements = jd_text  # fallback if no sections detected
+
+    prompt = _TAILOR_USER.format(body=body, jd=requirements)
 
     if _is_claude(model):
         if not _ANTHROPIC_AVAILABLE:
@@ -426,7 +435,7 @@ _REFINE_USER = textwrap.dedent("""\
     === ORIGINAL BASELINE BODY ===
     {baseline_body}
 
-    === JOB DESCRIPTION ===
+    === JOB REQUIREMENTS (responsibilities + qualifications only) ===
     {jd}
 
     === CURRENT RESUME (what you are editing) ===
@@ -457,13 +466,16 @@ def refine_resume_chat(
     except ValueError as exc:
         return RefineResult(error=str(exc))
 
+    from utils.scorer import extract_requirements_text
+    requirements = extract_requirements_text(jd_text) or jd_text
+
     # Build the user turn with full context on the first message,
     # then just the instruction for follow-ups
     first_turn = not chat_history
     if first_turn:
         user_content = _REFINE_USER.format(
             baseline_body=baseline_body,
-            jd=jd_text,
+            jd=requirements,
             current_body=current_body,
             instruction=user_message,
         )

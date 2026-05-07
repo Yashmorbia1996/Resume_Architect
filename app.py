@@ -16,6 +16,7 @@ Requirements:
 from __future__ import annotations
 
 import base64
+import json
 import os
 import time
 from pathlib import Path
@@ -41,9 +42,33 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-BASELINE_PATH = Path(__file__).parent / "baseline.tex"
-OUTPUT_ROOT   = Path(__file__).parent / "output"
+BASELINE_PATH  = Path(__file__).parent / "baseline.tex"
+OUTPUT_ROOT    = Path(__file__).parent / "output"
+SESSION_CACHE  = Path(__file__).parent / "output" / ".session_cache.json"
 OUTPUT_ROOT.mkdir(exist_ok=True)
+
+
+# ── Session cache helpers ─────────────────────────────────────────────────────
+
+_CACHE_KEYS = [
+    "tailored_tex", "jd_text", "company_name",
+    "baseline_match", "tailored_match", "gaps", "tailor_note",
+]
+
+def _save_session_cache():
+    data = {k: st.session_state.get(k) for k in _CACHE_KEYS}
+    try:
+        SESSION_CACHE.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
+
+def _load_session_cache() -> dict:
+    try:
+        if SESSION_CACHE.exists():
+            return json.loads(SESSION_CACHE.read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    return {}
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Custom CSS — dark sidebar, clean panels
@@ -180,6 +205,19 @@ def _init_state():
 
 _init_state()
 
+# ── Restore last session from disk (survives refresh) ────────────────────────
+if not st.session_state.get("_cache_loaded"):
+    _cache = _load_session_cache()
+    if _cache.get("tailored_tex"):
+        for k in _CACHE_KEYS:
+            if _cache.get(k) is not None:
+                st.session_state[k] = _cache[k]
+        st.session_state["tailor_done"] = True
+        # Recompile both PDFs from restored LaTeX
+        if BASELINE_PATH.exists() and not st.session_state["baseline_tex"]:
+            st.session_state["baseline_tex"] = BASELINE_PATH.read_text(encoding="utf-8")
+    st.session_state["_cache_loaded"] = True
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Helper: render PDF as scrollable iframe
@@ -222,9 +260,9 @@ def _recompile_tailored():
     if not tex:
         return
     pdf, log, pages = compile_tex(tex, job_name="tailored_preview")
-    st.session_state["tailored_pdf"]  = pdf
-    st.session_state["page_count"]    = pages
-    st.session_state["log_text"]      = log
+    st.session_state["tailored_pdf"]    = pdf
+    st.session_state["page_count"]      = pages
+    st.session_state["log_text"]        = log
     st.session_state["highlight_count"] = count_highlights(tex)
 
 
@@ -236,6 +274,14 @@ def _recompile_baseline():
     st.session_state["baseline_pdf"] = pdf
     if pdf is None:
         st.session_state["log_text"] = log
+
+
+def _recompile_both_if_needed():
+    """Compile baseline + tailored if PDFs are missing (e.g. after page refresh)."""
+    if not st.session_state["baseline_pdf"] and st.session_state["baseline_tex"]:
+        _recompile_baseline()
+    if not st.session_state["tailored_pdf"] and st.session_state["tailored_tex"]:
+        _recompile_tailored()
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -292,6 +338,9 @@ with st.sidebar:
     elif BASELINE_PATH.exists() and not st.session_state["baseline_tex"]:
         st.session_state["baseline_tex"] = BASELINE_PATH.read_text(encoding="utf-8")
         _recompile_baseline()
+
+    # Recompile from cache if PDFs were lost on refresh
+    _recompile_both_if_needed()
 
     st.divider()
 
@@ -435,6 +484,8 @@ if tailor_clicked:
             result.full_tex, st.session_state["jd_text"]
         )
 
+        _save_session_cache()
+
         # If page > 1, immediately request shorter bullets
         if st.session_state["page_count"] > 1:
             with st.spinner("Page overflow detected — fetching concise alternatives…"):
@@ -574,7 +625,7 @@ if st.session_state["tailor_done"]:
                 with st.spinner("Recompiling…"):
                     _recompile_tailored()
 
-                # Update match score
+                # Update match score and persist
                 st.session_state["tailored_match"] = compute_match_score(
                     refine.updated_tex, st.session_state["jd_text"]
                 )
@@ -591,6 +642,7 @@ if st.session_state["tailor_done"]:
                 st.session_state["chat_display"].append(
                     {"role": "assistant", "content": refine.assistant_message}
                 )
+                _save_session_cache()
 
         st.rerun()
 
